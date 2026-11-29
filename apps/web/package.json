@@ -32,7 +32,7 @@
   "license": "MIT",
   "devDependencies": {
     "@deepseek-ai/dsh-brand": "workspace:*",
-    "zod": "4.6.6",
+    "zod": "4.6.7",
     "@tanstack/react-virtual": "3.14.10",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-group": "workspace:~",
@@ -62,7 +62,7 @@
     "playwright": "^1.49.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "^6.0.3",
     "vite": "^6.4.3",
     "vitest": "^4.1.11",
