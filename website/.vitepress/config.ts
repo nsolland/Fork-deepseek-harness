@@ -3,8 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
-import type { DefaultTheme, PageData, SiteConfig } from 'vitepress'
-import type { ViteDevServer } from 'vite'
+import type { DefaultTheme, PageData, Plugin, SiteConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { codeGroupFallbackHead, isolateCodeGroupRadios } from './code-groups.ts'
 import { landingLink, localeCollections, orderedPages, routeLink, sectionSpec, type DocsLocale, type DocsPage, type DocsSidebar } from '../docs.ts'
@@ -14,6 +13,9 @@ import { rawMarkdownMiddleware } from '../raw-markdown.ts'
 projectDocs()
 
 const websiteRequire = createRequire(import.meta.url)
+
+// Use the server passed by VitePress, which can use a different Vite version.
+type DocsDevServer = Parameters<Extract<NonNullable<Plugin['configureServer']>, (...args: never[]) => unknown>>[0]
 
 function sidebar(locale: DocsLocale, collection: NonNullable<DocsPage['sidebar']>): DefaultTheme.SidebarItem[] {
   // `orderedPages` already sorts by section placement, so insertion order
@@ -107,7 +109,7 @@ function moduleNav(locale: DocsLocale): DefaultTheme.NavItem[] {
   ]
 }
 
-function watchCanonicalDocs(server: ViteDevServer): void {
+function watchCanonicalDocs(server: DocsDevServer): void {
   const sources = docsSourceFiles()
   server.watcher.add(sources)
   server.watcher.on('change', (changed) => {
@@ -121,7 +123,7 @@ function watchCanonicalDocs(server: ViteDevServer): void {
  * matching what `buildEnd` emits into the static build. Pages project from
  * their canonical sources per request, so an edit shows without a rebuild.
  */
-function serveRawMarkdown(server: ViteDevServer): void {
+function serveRawMarkdown(server: DocsDevServer): void {
   server.middlewares.use(rawMarkdownMiddleware(base, () => llmsTxt({ base, ...siteIdentity })))
 }
 
