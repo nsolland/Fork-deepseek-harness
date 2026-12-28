@@ -64,7 +64,7 @@
     "react-dom": "^19.3.1",
     "sharp": "0.35.6",
     "typescript": "^6.0.3",
-    "vite": "^7.3.8",
+    "vite": "^8.1.7",
     "vitest": "^4.1.11",
     "ws": "8.23.4",
     "@deepseek-ai/dsh-client-ui-theme": "workspace:*",
